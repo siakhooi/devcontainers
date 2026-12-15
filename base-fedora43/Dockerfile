@@ -10,7 +10,7 @@ LABEL org.opencontainers.image.url="https://github.com/siakhooi/devcontainer" \
 ARG JQ_VERSION=1.8.1
 ARG YQ_VERSION=4.55.1
 ARG SHFMT_VERSION=3.15.0
-ARG FZF_VERSION=0.75.0
+ARG FZF_VERSION=0.76.0
 
 RUN sed -i '/^tsflags=nodocs/d' /etc/dnf/dnf.conf \
     && dnf update -y \
