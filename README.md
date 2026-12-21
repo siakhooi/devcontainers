@@ -104,6 +104,7 @@ $ docker run -it --rm  -v /path/to/custom-init-scripts:/opt/devcontainer/entrypo
 | zip             | compression    | apt             | apt             | dnf           | dnf           |                        |
 | unzip           | compression    | apt             | apt             | dnf           | dnf           |                        |
 | nano            | editor         | apt             | apt             | dnf           | dnf           |                        |
+| neovim          | editor         | apt             | apt             | dnf           | dnf           |                        |
 | make            | build          | apt             | apt             | dnf           | dnf           |                        |
 | just            | build          | curl            | curl            | curl          | curl          |                        |
 | git             | source control | apt             | apt             | dnf           | dnf           |                        |

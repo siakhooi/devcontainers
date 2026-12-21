@@ -20,6 +20,7 @@ RUN apt update \
         bzip2 \
         zip \
         nano \
+        neovim \
         make \
         wget \
         tree \

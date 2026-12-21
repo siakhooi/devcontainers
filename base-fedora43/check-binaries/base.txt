@@ -6,6 +6,7 @@ just
 make
 man
 nano
+nvim
 sudo
 tree
 vi

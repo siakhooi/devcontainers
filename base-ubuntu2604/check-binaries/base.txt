@@ -6,6 +6,7 @@ grep
 make
 man
 nano
+nvim
 sudo
 tree
 vi
