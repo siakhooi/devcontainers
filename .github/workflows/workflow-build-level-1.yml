@@ -132,6 +132,14 @@ jobs:
     with:
       push-images: ${{ inputs.push-images || false }}
 
+  build-dart:
+    uses: ./.github/workflows/build-dart.yml
+    secrets:
+      PUBLISH_TO_GITHUB_REPO_TOKEN: ${{ secrets.PUBLISH_TO_GITHUB_REPO_TOKEN }}
+      REGISTRY_PASSWORD_DOCKER: ${{ secrets.REGISTRY_PASSWORD_DOCKER }}
+    with:
+      push-images: ${{ inputs.push-images || false }}
+
   build-go127:
     uses: ./.github/workflows/build-go127.yml
     secrets:
