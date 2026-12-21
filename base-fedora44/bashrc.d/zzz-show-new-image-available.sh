@@ -1,7 +1,7 @@
 #!/bin/bash
 
-readonly new_devcontainer="siakhooi/devcontainer:rpm44"
-readonly expire_date='Dec 2026'
+readonly new_devcontainer="siakhooi/devcontainer:base-fedora45"
+readonly expire_date='Jun 2027'
 
 echo.info -n "
 A new devcontainer image is available: "

@@ -24,14 +24,14 @@ $ docker run -it --rm  -v /path/to/custom-init-scripts:/opt/devcontainer/entrypo
 | --------------- | --------------- | ----------- | --------------------------------------------------------------- |
 | base-ubuntu2404 | base-ubuntu2604 | 2029-May    | 2029-May (ubuntu2404)                                           |
 | base-ubuntu2604 | -               | -           | 2031-May (ubuntu2604)                                           |
-| base-fedora43   | base-fedora44   | 2026-Dec    | 2026-Dec (fedora43)                                             |
-| base-fedora44   | -               | -           | 2027-Jun (fedora44)                                             |
+| base-fedora44   | base-fedora45   | 2027-Jun    | 2027-Jun (fedora44)                                             |
+| base-fedora45   | -               | -           | 2027-Dec (fedora45)                                             |
 | deb2404         | deb2604         | 2029-May    | 2029-May (ubuntu2404)                                           |
 | deb2604         | -               | -           | 2031-May (ubuntu2604)                                           |
 | nfpm            | -               | -           | 2031-May (ubuntu2604)                                           |
 | repoctl         | -               | -           | 2031-May (ubuntu2604)                                           |
-| rpm43           | rpm44           | 2026-Dec    | 2026-Dec (fedora43)                                             |
-| rpm44           | -               | -           | 2027-Jun (fedora44)                                             |
+| rpm44           | rpm45           | 2027-Jun    | 2027-Jun (fedora44)                                             |
+| rpm45           | -               | -           | 2027-Dec (fedora45)                                             |
 | jdk21           | jdk25_2604      | 2029-May    | 2029-May (ubuntu2404), 2029-Dec (jdk21)                         |
 | jdk25           | jdk25_2604      | 2029-May    | 2029-May (ubuntu2404), 2031-Sep (jdk25)                         |
 | jdk25_2604      | -               | -           | 2031-May (ubuntu2604), 2031-Sep (jdk25)                         |
@@ -77,18 +77,18 @@ $ docker run -it --rm  -v /path/to/custom-init-scripts:/opt/devcontainer/entrypo
 │       ├── python315
 │       ├── minizinc_2604
 │       └── deb2604
-├── fedora:43
-│   └── base-fedora43
-│       └── rpm43
-└── fedora:44
-    └── base-fedora44
-        └── rpm44
+├── fedora:44
+│   └── base-fedora44
+│       └── rpm44
+└── fedora:45
+    └── base-fedora45
+        └── rpm45
 
 ```
 
 ### Base
 
-| Component       | type           | base-ubuntu2404 | base-ubuntu2604 | base-fedora43 | base-fedora44 | Remark                 |
+| Component       | type           | base-ubuntu2404 | base-ubuntu2604 | base-fedora44 | base-fedora45 | Remark                 |
 | --------------- | -------------- | --------------- | --------------- | ------------- | ------------- | ---------------------- |
 | tar             | compression    | (baseimage)     | (baseimage)     | (baseimage)   | (baseimage)   |                        |
 | gzip            | compression    | (baseimage)     | (baseimage)     | (baseimage)   | (baseimage)   |                        |
@@ -102,7 +102,7 @@ $ docker run -it --rm  -v /path/to/custom-init-scripts:/opt/devcontainer/entrypo
 | vi/vim          | editor         | apt             | apt             | (baseimage)   | (baseimage)   |                        |
 | bzip2           | compression    | apt             | apt             | (baseimage)   | (baseimage)   |                        |
 | ca-certificates | crypto         | apt             | apt             | -             | -             |                        |
-| sudo            | admin          | apt             | apt             | dnf           | (baseimage)   |                        |
+| sudo            | admin          | apt             | apt             | (baseimage)   | (baseimage)   |                        |
 | zip             | compression    | apt             | apt             | dnf           | dnf           |                        |
 | unzip           | compression    | apt             | apt             | dnf           | dnf           |                        |
 | nano            | editor         | apt             | apt             | dnf           | dnf           |                        |
@@ -167,7 +167,7 @@ $ docker run -it --rm  -v /path/to/custom-init-scripts:/opt/devcontainer/entrypo
 
 ### bash
 
-| Component   | type      | deb2404 | deb2604 | rpm43       | rpm44       | nfpm |
+| Component   | type      | deb2404 | deb2604 | rpm44       | rpm45       | nfpm |
 | ----------- | --------- | ------- | ------- | ----------- | ----------- | ---- |
 | dpkg-dev    | deb build | apt     | apt     | -           | -           |      |
 | fakeroot    | deb build | apt     | apt     | -           | -           |      |

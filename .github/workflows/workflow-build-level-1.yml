@@ -53,7 +53,7 @@ jobs:
       push-images: ${{ inputs.push-images || false }}
 
   build-rpm43:
-    uses: ./.github/workflows/build-rpm43.yml
+    uses: ./.github/workflows/build-rpm45.yml
     secrets:
       PUBLISH_TO_GITHUB_REPO_TOKEN: ${{ secrets.PUBLISH_TO_GITHUB_REPO_TOKEN }}
       REGISTRY_PASSWORD_DOCKER: ${{ secrets.REGISTRY_PASSWORD_DOCKER }}

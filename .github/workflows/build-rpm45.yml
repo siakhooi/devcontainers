@@ -1,7 +1,7 @@
-name: Build RPM Fedora 43
+name: Build RPM Fedora 45
 
 env:
-  BUILD_CONTEXT: ./rpm43
+  BUILD_CONTEXT: ./rpm45
 
 on:
   workflow_dispatch:
@@ -15,13 +15,13 @@ on:
     branches:
       - main
     paths:
-      - "rpm43/**"
+      - "rpm45/**"
       - "variables.env"
   pull_request:
     branches:
       - main
     paths:
-      - "rpm43/**"
+      - "rpm45/**"
       - "variables.env"
 
   workflow_call:

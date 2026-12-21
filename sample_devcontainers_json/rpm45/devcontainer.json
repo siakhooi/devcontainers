@@ -1,6 +1,6 @@
 {
   "name": "RPM Development Dev Container",
-  "image": "siakhooi/devcontainer:rpm43",
+  "image": "siakhooi/devcontainer:rpm45",
   "remoteUser": "maui",
   "containerUser": "maui",
   "updateRemoteUserUID": true,

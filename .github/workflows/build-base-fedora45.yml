@@ -1,7 +1,7 @@
-name: Build Base Fedora 43
+name: Build Base Fedora 45
 
 env:
-  BUILD_CONTEXT: ./base-fedora43
+  BUILD_CONTEXT: ./base-fedora45
 
 on:
   workflow_dispatch:
@@ -15,13 +15,13 @@ on:
     branches:
       - main
     paths:
-      - "base-fedora43/**"
+      - "base-fedora45/**"
       - "variables.env"
   pull_request:
     branches:
       - main
     paths:
-      - "base-fedora43/**"
+      - "base-fedora45/**"
       - "variables.env"
 
   workflow_call:
