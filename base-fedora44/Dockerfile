@@ -14,7 +14,7 @@ ARG FZF_VERSION=0.76.0
 
 RUN sed -i '/^tsflags=nodocs/d' /etc/dnf/dnf.conf \
     && dnf update -y \
-    && dnf install -y ack tree zip git nano make wget git-lfs openssl unzip podman \
+    && dnf install -y ack tree zip git nano neovim make wget git-lfs openssl unzip podman \
        shellcheck \
     && dnf install -y man-db man-pages \
     # ensure man pages are installed for these packages
