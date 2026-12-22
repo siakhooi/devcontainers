@@ -32,7 +32,8 @@ $ docker run -it --rm  -v /path/to/custom-init-scripts:/opt/devcontainer/entrypo
 | nfpm            | -               | -           | 2031-May (ubuntu2604)                                           |
 | repoctl         | -               | -           | 2031-May (ubuntu2604)                                           |
 | rpm43           | rpm44           | 2026-Dec    | 2026-Dec (fedora43)                                             |
-| rpm44           | -               | -           | 2027-Jun (fedora44)                                             |
+| rpm44           | rpm45           | 2027-Jun    | 2027-Jun (fedora44)                                             |
+| rpm45           | -               | -           | 2027-Dec (fedora45)                                             |
 | jdk21           | jdk25_2604      | 2029-May    | 2029-May (ubuntu2404), 2029-Dec (jdk21)                         |
 | jdk25           | jdk25_2604      | 2029-May    | 2029-May (ubuntu2404), 2031-Sep (jdk25)                         |
 | jdk25_2604      | -               | -           | 2031-May (ubuntu2604), 2031-Sep (jdk25)                         |
@@ -80,6 +81,7 @@ $ docker run -it --rm  -v /path/to/custom-init-scripts:/opt/devcontainer/entrypo
 │       └── deb2604
 ├── fedora:45
 │   └── base-fedora45
+│       └── rpm45
 ├── fedora:43
 │   └── base-fedora43
 │       └── rpm43
@@ -170,17 +172,17 @@ $ docker run -it --rm  -v /path/to/custom-init-scripts:/opt/devcontainer/entrypo
 
 ### bash
 
-| Component   | type      | deb2404 | deb2604 | rpm43       | rpm44       | nfpm |
-| ----------- | --------- | ------- | ------- | ----------- | ----------- | ---- |
-| dpkg-dev    | deb build | apt     | apt     | -           | -           |      |
-| fakeroot    | deb build | apt     | apt     | -           | -           |      |
-| rpm-sign    | rpm build | -       | -       | dnf         | dnf         |      |
-| rpmdevtools | rpm build | -       | -       | dnf         | dnf         |      |
-| rpmlint     | rpm build | -       | -       | dnf         | dnf         |      |
-| bats        | testing   | apt     | apt     | dnf         | dnf         | apt  |
-| pandoc      | manpage   | apt     | apt     | dnf         | dnf         | apt  |
-| rpm         | rpm build | -       | -       | (baseimage) | (baseimage) | apt  |
-| nfpm        | packager  | -       | -       | -           | -           | apt  |
+| Component   | type      | deb2404 | deb2604 | rpm43       | rpm44       | rpm45       | nfpm |
+| ----------- | --------- | ------- | ------- | ----------- | ----------- | ----------- | ---- |
+| dpkg-dev    | deb build | apt     | apt     | -           | -           | -           |      |
+| fakeroot    | deb build | apt     | apt     | -           | -           | -           |      |
+| rpm-sign    | rpm build | -       | -       | dnf         | dnf         | dnf         |      |
+| rpmdevtools | rpm build | -       | -       | dnf         | dnf         | dnf         |      |
+| rpmlint     | rpm build | -       | -       | dnf         | dnf         | dnf         |      |
+| bats        | testing   | apt     | apt     | dnf         | dnf         | dnf         | apt  |
+| pandoc      | manpage   | apt     | apt     | dnf         | dnf         | dnf         | apt  |
+| rpm         | rpm build | -       | -       | (baseimage) | (baseimage) | (baseimage) | apt  |
+| nfpm        | packager  | -       | -       | -           | -           | -           | apt  |
 
 ### nodejs
 
