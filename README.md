@@ -25,7 +25,8 @@ $ docker run -it --rm  -v /path/to/custom-init-scripts:/opt/devcontainer/entrypo
 | base-ubuntu2404 | base-ubuntu2604 | 2029-May    | 2029-May (ubuntu2404)                                           |
 | base-ubuntu2604 | -               | -           | 2031-May (ubuntu2604)                                           |
 | base-fedora43   | base-fedora44   | 2026-Dec    | 2026-Dec (fedora43)                                             |
-| base-fedora44   | -               | -           | 2027-Jun (fedora44)                                             |
+| base-fedora44   | base-fedora45   | 2027-Jun    | 2027-Jun (fedora44)                                             |
+| base-fedora45   | -               | -           | 2027-Dec (fedora45)                                             |
 | deb2404         | deb2604         | 2029-May    | 2029-May (ubuntu2404)                                           |
 | deb2604         | -               | -           | 2031-May (ubuntu2604)                                           |
 | nfpm            | -               | -           | 2031-May (ubuntu2604)                                           |
@@ -77,6 +78,8 @@ $ docker run -it --rm  -v /path/to/custom-init-scripts:/opt/devcontainer/entrypo
 │       ├── python315
 │       ├── minizinc_2604
 │       └── deb2604
+├── fedora:45
+│   └── base-fedora45
 ├── fedora:43
 │   └── base-fedora43
 │       └── rpm43
@@ -88,53 +91,53 @@ $ docker run -it --rm  -v /path/to/custom-init-scripts:/opt/devcontainer/entrypo
 
 ### Base
 
-| Component       | type           | base-ubuntu2404 | base-ubuntu2604 | base-fedora43 | base-fedora44 | Remark                 |
-| --------------- | -------------- | --------------- | --------------- | ------------- | ------------- | ---------------------- |
-| tar             | compression    | (baseimage)     | (baseimage)     | (baseimage)   | (baseimage)   |                        |
-| gzip            | compression    | (baseimage)     | (baseimage)     | (baseimage)   | (baseimage)   |                        |
-| sed             | stream editor  | (baseimage)     | (baseimage)     | (baseimage)   | (baseimage)   |                        |
-| awk             | stream editor  | (baseimage)     | (baseimage)     | (baseimage)   | (baseimage)   |                        |
-| grep            | matching       | (baseimage)     | (baseimage)     | (baseimage)   | (baseimage)   |                        |
-| sha256sum       | crypto         | (baseimage)     | (baseimage)     | (baseimage)   | (baseimage)   |                        |
-| sha512sum       | crypto         | (baseimage)     | (baseimage)     | (baseimage)   | (baseimage)   |                        |
-| curl            | http           | apt             | apt             | (baseimage)   | (baseimage)   |                        |
-| gnupg           | crypto         | apt             | apt             | (baseimage)   | (baseimage)   |                        |
-| vi/vim          | editor         | apt             | apt             | (baseimage)   | (baseimage)   |                        |
-| bzip2           | compression    | apt             | apt             | (baseimage)   | (baseimage)   |                        |
-| ca-certificates | crypto         | apt             | apt             | -             | -             |                        |
-| sudo            | admin          | apt             | apt             | dnf           | (baseimage)   |                        |
-| zip             | compression    | apt             | apt             | dnf           | dnf           |                        |
-| unzip           | compression    | apt             | apt             | dnf           | dnf           |                        |
-| nano            | editor         | apt             | apt             | dnf           | dnf           |                        |
-| neovim          | editor         | apt             | apt             | dnf           | dnf           |                        |
-| make            | build          | apt             | apt             | dnf           | dnf           |                        |
-| just            | build          | curl            | curl            | curl          | curl          |                        |
-| git             | source control | apt             | apt             | dnf           | dnf           |                        |
-| git-lfs         | git lfs        | apt             | apt             | dnf           | dnf           |                        |
-| tree            | file           | apt             | apt             | dnf           | dnf           |                        |
-| wget            | http           | apt             | apt             | dnf           | dnf           |                        |
-| ack             | matching       | apt             | apt             | dnf           | dnf           |                        |
-| openssl         | crypto         | apt             | -               | dnf           | dnf           |                        |
-| docker          | container      | apt             | apt             | dnf           | dnf           |                        |
-| podman          | container      | apt             | apt             | dnf           | dnf           |                        |
-| man             | help           | apt             | apt             | dnf           | dnf           |                        |
-| gh              | github cli     | apt             | apt             | dnf           | dnf           | with completion        |
-| yq              | stream editor  | curl            | curl            | curl          | curl          | with completion        |
-| jq              | stream editor  | curl            | curl            | curl          | curl          |                        |
-| actionlint      | linter         | curl            | curl            | curl          | curl          |                        |
-| act             | runner         | curl            | curl            | curl          | curl          |                        |
-| fzf             | finder         | curl            | curl            | curl          | curl          |                        |
-| json2table      | utilities      | apt             | apt             | dnf           | dnf           |                        |
-| siakhooi-devy   | utilities      | apt             | apt             | dnf           | dnf           | incl siakhooi-devutils |
-| ssh             | remote         | apt             | apt             | -             | -             | dnf provided by ?      |
-| shfmt           | shell format   | curl            | curl            | curl          | curl          |                        |
-| shellcheck      | linting        | apt             | apt             | dnf           | dnf           |                        |
-| jv              | json viewer    | todo            | todo            | todo          | todo          |                        |
-| httpie          | http client    | todo            | todo            | todo          | todo          |                        |
-| siakhooi-buildo | utilities      | todo            | todo            | todo          | todo          |                        |
-| siakhooi-ore    | utilities      | todo            | todo            | todo          | todo          |                        |
-| pinentry        | crypto         | todo            | todo            | todo          | todo          |                        |
-| xmlstarlet      | utilities      | todo            | todo            | todo          | todo          |                        |
+| Component       | type           | base-ubuntu2404 | base-ubuntu2604 | base-fedora43 | base-fedora44 | base-fedora45 | Remark                 |
+| --------------- | -------------- | --------------- | --------------- | ------------- | ------------- | ------------- | ---------------------- |
+| tar             | compression    | (baseimage)     | (baseimage)     | (baseimage)   | (baseimage)   | (baseimage)   |                        |
+| gzip            | compression    | (baseimage)     | (baseimage)     | (baseimage)   | (baseimage)   | (baseimage)   |                        |
+| sed             | stream editor  | (baseimage)     | (baseimage)     | (baseimage)   | (baseimage)   | (baseimage)   |                        |
+| awk             | stream editor  | (baseimage)     | (baseimage)     | (baseimage)   | (baseimage)   | (baseimage)   |                        |
+| grep            | matching       | (baseimage)     | (baseimage)     | (baseimage)   | (baseimage)   | (baseimage)   |                        |
+| sha256sum       | crypto         | (baseimage)     | (baseimage)     | (baseimage)   | (baseimage)   | (baseimage)   |                        |
+| sha512sum       | crypto         | (baseimage)     | (baseimage)     | (baseimage)   | (baseimage)   | (baseimage)   |                        |
+| curl            | http           | apt             | apt             | (baseimage)   | (baseimage)   | (baseimage)   |                        |
+| gnupg           | crypto         | apt             | apt             | (baseimage)   | (baseimage)   | (baseimage)   |                        |
+| vi/vim          | editor         | apt             | apt             | (baseimage)   | (baseimage)   | (baseimage)   |                        |
+| bzip2           | compression    | apt             | apt             | (baseimage)   | (baseimage)   | (baseimage)   |                        |
+| ca-certificates | crypto         | apt             | apt             | -             | -             | -             |                        |
+| sudo            | admin          | apt             | apt             | dnf           | (baseimage)   | (baseimage)   |                        |
+| zip             | compression    | apt             | apt             | dnf           | dnf           | dnf           |                        |
+| unzip           | compression    | apt             | apt             | dnf           | dnf           | dnf           |                        |
+| nano            | editor         | apt             | apt             | dnf           | dnf           | dnf           |                        |
+| neovim          | editor         | apt             | apt             | dnf           | dnf           | dnf           |                        |
+| make            | build          | apt             | apt             | dnf           | dnf           | dnf           |                        |
+| just            | build          | curl            | curl            | curl          | curl          | curl          |                        |
+| git             | source control | apt             | apt             | dnf           | dnf           | dnf           |                        |
+| git-lfs         | git lfs        | apt             | apt             | dnf           | dnf           | dnf           |                        |
+| tree            | file           | apt             | apt             | dnf           | dnf           | dnf           |                        |
+| wget            | http           | apt             | apt             | dnf           | dnf           | dnf           |                        |
+| ack             | matching       | apt             | apt             | dnf           | dnf           | dnf           |                        |
+| openssl         | crypto         | apt             | -               | dnf           | dnf           | dnf           |                        |
+| docker          | container      | apt             | apt             | dnf           | dnf           | dnf           |                        |
+| podman          | container      | apt             | apt             | dnf           | dnf           | dnf           |                        |
+| man             | help           | apt             | apt             | dnf           | dnf           | dnf           |                        |
+| gh              | github cli     | apt             | apt             | dnf           | dnf           | dnf           | with completion        |
+| yq              | stream editor  | curl            | curl            | curl          | curl          | curl          | with completion        |
+| jq              | stream editor  | curl            | curl            | curl          | curl          | curl          |                        |
+| actionlint      | linter         | curl            | curl            | curl          | curl          | curl          |                        |
+| act             | runner         | curl            | curl            | curl          | curl          | curl          |                        |
+| fzf             | finder         | curl            | curl            | curl          | curl          | curl          |                        |
+| json2table      | utilities      | apt             | apt             | dnf           | dnf           | dnf           |                        |
+| siakhooi-devy   | utilities      | apt             | apt             | dnf           | dnf           | dnf           | incl siakhooi-devutils |
+| ssh             | remote         | apt             | apt             | -             | -             | -             | dnf provided by ?      |
+| shfmt           | shell format   | curl            | curl            | curl          | curl          | curl          |                        |
+| shellcheck      | linting        | apt             | apt             | dnf           | dnf           | dnf           |                        |
+| jv              | json viewer    | todo            | todo            | todo          | todo          | todo          |                        |
+| httpie          | http client    | todo            | todo            | todo          | todo          | todo          |                        |
+| siakhooi-buildo | utilities      | todo            | todo            | todo          | todo          | todo          |                        |
+| siakhooi-ore    | utilities      | todo            | todo            | todo          | todo          | todo          |                        |
+| pinentry        | crypto         | todo            | todo            | todo          | todo          | todo          |                        |
+| xmlstarlet      | utilities      | todo            | todo            | todo          | todo          | todo          |                        |
 
 ### Cloud Tooling
 
