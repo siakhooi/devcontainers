@@ -17,6 +17,7 @@ RUN dnf -y update \
     # rpm packaging
     rpmdevtools rpmlint rpm-sign
 
+COPY --chown=root:root --chmod=755 bashrc.d /etc/devcontainer/bashrc.d
 COPY --chown=root:root --chmod=644 check-binaries /etc/devcontainer/check-binaries
 RUN chmod 755 /etc/devcontainer/check-binaries
 
