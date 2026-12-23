@@ -1,8 +1,0 @@
-tar
-gzip
-gunzip
-zip
-unzip
-jar
-bzip2
-bunzip2

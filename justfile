@@ -11,12 +11,11 @@ make name:
 base: \
 	(make "base-ubuntu2404") \
 	(make "base-ubuntu2604") \
-	(make "base-fedora43") \
 	(make "base-fedora44") \
 	(make "base-fedora45")
 
 deb: (make "deb2404") (make "deb2604")
-rpm: (make "rpm43")   (make "rpm44") (make "rpm45")
+rpm: (make "rpm44") (make "rpm45")
 go:  (make "go127") (make "go126") (make "go126_2604")
 jdk: (make "jdk21") (make "jdk25") (make "jdk25_2604")
 nodejs: (make "nodejs24") (make "nodejs26")
