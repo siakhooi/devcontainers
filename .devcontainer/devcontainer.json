@@ -8,6 +8,8 @@
   "customizations": {
     "vscode": {
       "extensions": [
+        "ms-azuretools.vscode-containers",
+        "docker.docker",
         "lfm.vscode-makefile-term",
         "yzhang.markdown-all-in-one",
         "redhat.vscode-yaml",
